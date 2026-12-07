@@ -358,14 +358,14 @@
       { a: "#FFE08A", b: "#FFF8DA", tepi: "#D9B36A" }
     ];
     const wadahKupu = el("kupu-terbang");
-    (HP ? warna.slice(0, 3) : warna).forEach(function (w, i) {
+    (HP ? warna.slice(0, 2) : warna).forEach(function (w, i) {
       const k = buat("div", "kupu-wadah" + (i < 2 ? " kupu-besar" : ""));
       k.innerHTML = kupuKaca(w, i);
       wadahKupu.appendChild(k);
     });
     const wadahBokeh = el("bokeh");
-    for (let i = 0; i < (HP ? 10 : 26); i++) wadahBokeh.appendChild(buat("span", "debu" + (i % 4 === 0 ? " debu-besar" : "")));
-    for (let i = 0; i < (HP ? 6 : 12); i++) wadahBokeh.appendChild(buat("span", "kelopak"));
+    for (let i = 0; i < (HP ? 5 : 26); i++) wadahBokeh.appendChild(buat("span", "debu" + (i % 4 === 0 ? " debu-besar" : "")));
+    for (let i = 0; i < (HP ? 3 : 12); i++) wadahBokeh.appendChild(buat("span", "kelopak"));
 
     if (kurangiGerak) return;
     const rnd = gsap.utils.random;
@@ -488,7 +488,7 @@
       .to(kam, { yaw: 0, duration: D * 0.3, ease: "sine.inOut" }, B + D * 0.45)
       .to(kam, { h: 17, z: Z.gerbang + 46, pitch: 3, duration: D * 0.25, ease: "power2.out" }, B + D * 0.72);
 
-    ScrollTrigger.create({ start: 0, end: Cc, scrub: HP ? 0.35 : 0.6, animation: tl });
+    ScrollTrigger.create({ start: 0, end: Cc, scrub: HP ? 0.6 : 0.6, animation: tl });
   }
 
 

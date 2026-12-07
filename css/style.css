@@ -730,3 +730,4 @@ main { position: relative; z-index: 3; }
   pointer-events: none;
 }
 
+.hp .goyang-bunga img, .hp .goyang-air img { animation: none; }

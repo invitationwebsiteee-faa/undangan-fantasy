@@ -103,7 +103,7 @@
       lantai2D.className = "lantai-2d";
       panggung.insertBefore(lantai2D, dunia);
       // batu pijakan: elips kecil yang ikut bergerak saat kamera berjalan
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 11; i++) {
         const batu = document.createElement("div");
         batu.className = "batu-2d";
         panggung.insertBefore(batu, dunia);
@@ -278,14 +278,24 @@
      SETIAP FRAME: gerakkan kamera
      ================================================================= */
   let waktu = 0;
+  let kunciTerakhir = "";
   const titik = {};
   function gambarFrame(dt) {
     waktu += dt;
-    // goyangan tangan halus seperti kamera dipegang (handheld)
-    const gx = Math.sin(waktu * 0.6) * 0.35 + Math.sin(waktu * 1.3) * 0.12;
-    const gy = Math.cos(waktu * 0.5) * 0.25;
-    const yaw = kamera.yaw + goyang.x * 4 + Math.sin(waktu * 0.4) * 0.4;
+    // goyangan tangan halus seperti kamera dipegang (handheld) — di HP dimatikan
+    // supaya saat tidak di-scroll tidak ada yang perlu digambar ulang (lebih lancar)
+    const gx = HP ? 0 : Math.sin(waktu * 0.6) * 0.35 + Math.sin(waktu * 1.3) * 0.12;
+    const gy = HP ? 0 : Math.cos(waktu * 0.5) * 0.25;
+    const yaw = kamera.yaw + goyang.x * 4 + (HP ? 0 : Math.sin(waktu * 0.4) * 0.4);
     const pitch = kamera.pitch - goyang.y * 2.5;
+
+    // HP: kalau kamera, gerbang, dan kartu tidak berubah sejak frame lalu, lewati
+    if (HP) {
+      const kunci = kamera.x + "|" + kamera.h + "|" + kamera.z + "|" + yaw.toFixed(3) + "|" + pitch.toFixed(3) + "|" +
+        gerbang.buka + "|" + aturKartu.aktif + "|" + LEBAR + "|" + TINGGI;
+      if (kunci === kunciTerakhir) return;
+      kunciTerakhir = kunci;
+    }
 
     cam.x = kamera.x + gx;
     cam.h = kamera.h + gy;

@@ -111,7 +111,7 @@ const UNDANGAN = {
   /* ---------- MUSIK (opsional) ----------
      Taruh mp3 di asset/musik/, lalu tulis "asset/musik/lagu.mp3".
      Biarkan "" kalau tidak ada musik (tombol musik otomatis hilang). */
-  musik: "",
+  musik: "asset/musik/beautiful-in-white.mp3",
 
 
   /* ---------- NAMA TAMU ----------
