@@ -460,7 +460,7 @@
       .to(kam, { yaw: -4, x: 2, duration: A * 0.4, ease: "sine.inOut" }, A * 0.35)
       .to(kam, { h: 13, pitch: 0, yaw: 0, x: 0, duration: A * 0.3, ease: "sine.inOut" }, A * 0.7);
     // babak 2 — DOLLY menyusuri lorong lengkung, TRUCK berkelok, PAN menoleh
-    // posisi baca: kamera berhenti sedikit di depan kartu (tidak terlalu dekat)
+    // posisi baca: titik paling lambat kamera, sedikit di depan kartu
     const N = posisiKartu.length;
     const zBaca = posisiKartu.map(function (pk) { return pk.z + 8; });
     tl.fromTo(jalurIsi, { p: 0 }, {
@@ -468,8 +468,11 @@
       onUpdate: function () {
         const p = jalurIsi.p;
         const u = p * N, i = Math.min(N - 1, Math.floor(u)), t = Math.min(1, u - i);
-        // separuh awal tiap bagian: kamera diam di depan kartu; separuh akhir: pindah ke kartu berikutnya
-        const g = t < 0.5 ? 0 : (function (x) { return x * x * (3 - 2 * x); })((t - 0.5) / 0.5);
+        // kamera TIDAK pernah berhenti: melambat di depan kartu (supaya sempat dibaca),
+        // lalu melaju lebih cepat di antara kartu. LAMBAT = 0.75 → di depan kartu
+        // kecepatannya tinggal 1/4 dari rata-rata, tapi tetap jalan terus.
+        const LAMBAT = 0.75;
+        const g = t - LAMBAT * Math.sin(2 * Math.PI * t) / (2 * Math.PI);
         const zA = zBaca[i], zB = i < N - 1 ? zBaca[i + 1] : Z_AKHIR_ISI;
         kam.z = zA + (zB - zA) * g;
         const xA = posisiKartu[i].x, xB = i < N - 1 ? posisiKartu[i + 1].x : 0;
@@ -488,7 +491,7 @@
       .to(kam, { yaw: 0, duration: D * 0.3, ease: "sine.inOut" }, B + D * 0.45)
       .to(kam, { h: 17, z: Z.gerbang + 46, pitch: 3, duration: D * 0.25, ease: "power2.out" }, B + D * 0.72);
 
-    ScrollTrigger.create({ start: 0, end: Cc, scrub: HP ? 0.6 : 0.6, animation: tl });
+    ScrollTrigger.create({ start: 0, end: Cc, scrub: HP ? 0.9 : 0.8, animation: tl });
   }
 
 
